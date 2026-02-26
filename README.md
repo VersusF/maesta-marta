@@ -8,13 +8,15 @@ Sito web statico che mostra una bacheca interattiva di schede didattiche per bam
 
 ## Come funziona
 
-La pagina `index.html` legge il file `cards.csv` e genera dinamicamente le card. Nessun build step, nessuna dipendenza da installare.
+La pagina `index.html` legge i dati da un **foglio Google Sheets** pubblicato come CSV e genera dinamicamente le card. Nessun build step, nessuna dipendenza da installare.
 
 Per i link YouTube, la thumbnail viene estratta automaticamente dall'URL.
 
 ## Aggiungere o modificare schede
 
-Modifica il file `cards.csv`. Il formato è:
+Apri il [foglio Google Sheets](https://docs.google.com/spreadsheets/d/e/2PACX-1vTm6EUyk2Pt1Qmo-ROnMP4qgQ5ASQdCWMLfPmAGhfO5WjL0xgmm8bsUEQmP_NFo66Rm7JX9PGrAj1Ao/pub?gid=0&single=true&output=csv) e modifica direttamente le righe. Le modifiche appaiono sul sito entro circa un minuto.
+
+La prima riga è l'intestazione e non va modificata:
 
 ```
 titolo,descrizione,immagine,url
@@ -31,7 +33,7 @@ titolo,descrizione,immagine,url
 
 ```
 index.html   # Pagina principale (HTML + CSS + JS in un unico file)
-cards.csv    # Dati delle schede
+cards.csv    # Snapshot storico dei dati (la sorgente attiva è Google Sheets)
 sitemap.xml  # Sitemap per i motori di ricerca
 robots.txt   # Direttive per i crawler
 ```

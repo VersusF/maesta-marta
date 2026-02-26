@@ -224,6 +224,9 @@
   </main>
 
   <script>
+    // ===== Sorgente dati: Google Sheets pubblicato come CSV =====
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTm6EUyk2Pt1Qmo-ROnMP4qgQ5ASQdCWMLfPmAGhfO5WjL0xgmm8bsUEQmP_NFo66Rm7JX9PGrAj1Ao/pub?gid=0&single=true&output=csv';
+
     // ===== CSV parser (gestisce campi tra virgolette con virgole interne) =====
     function parseCSV(text) {
       const rows = [];
@@ -337,7 +340,7 @@
       const grid = document.getElementById('grid');
 
       try {
-        const response = await fetch('cards.csv');
+        const response = await fetch(CSV_URL, { cache: 'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
         const rows = parseCSV(text);
